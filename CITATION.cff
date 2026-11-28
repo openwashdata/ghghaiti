@@ -1,0 +1,72 @@
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
+# See also: https://docs.ropensci.org/cffr/
+# ------------------------------------------------
+ 
+cff-version: 1.2.0
+message: If you use this dataset, please cite both the data package and the original
+  article listed under references.
+type: dataset
+license: CC-BY-4.0
+title: 'ghghaiti: Greenhouse Gas Fluxes from Compost Piles of Human Waste in Haiti'
+version: 0.0.0.9000
+abstract: Fluxes of carbon dioxide, methane and nitrous oxide measured on compost
+  piles of human waste at an ecological sanitation composting site in Cap-Haïtien,
+  Haiti, in August 2016. The 40 measurements compare a pile on a cement floor with
+  a pile on a soil floor, and the pile on the soil floor before and after its first
+  turning, with the position of each measurement within the pile and the pile temperature
+  at two depths.
+authors:
+- family-names: Ryals
+  given-names: Rebecca
+  orcid: https://orcid.org/0000-0002-4394-9027
+- family-names: McNicol
+  given-names: Gavin
+  orcid: https://orcid.org/0000-0002-6655-8045
+- family-names: Porder
+  given-names: Stephen
+  orcid: https://orcid.org/0000-0002-5279-766X
+- family-names: Kramer
+  given-names: Sasha
+  orcid: https://orcid.org/0000-0002-4048-7517
+- family-names: Schöbitz
+  given-names: Lars
+  email: lars@lse.de
+  orcid: https://orcid.org/0000-0003-2196-5015
+repository-code: https://github.com/openwashdata/ghghaiti
+url: https://openwashdata.github.io/ghghaiti/
+date-released: '2026-11-28'
+contact:
+- family-names: Schöbitz
+  given-names: Lars
+  email: lars@lse.de
+  orcid: https://orcid.org/0000-0003-2196-5015
+keywords:
+- open data
+- washdata
+- sanitation
+- ecological sanitation
+- composting
+- greenhouse gas emissions
+- container-based sanitation
+- Haiti
+references:
+- type: article
+  title: Greenhouse gas fluxes from human waste management pathways in Haiti
+  authors:
+  - family-names: Ryals
+    given-names: Rebecca
+  - family-names: McNicol
+    given-names: Gavin
+  - family-names: Porder
+    given-names: Stephen
+  - family-names: Kramer
+    given-names: Sasha
+  journal: Journal of Cleaner Production
+  year: '2019'
+  volume: '226'
+  issue: '2019'
+  doi: 10.1016/j.jclepro.2019.04.079
+  start: '106'
+  end: '113'
+

@@ -1,0 +1,45 @@
+Package: ghghaiti
+Title: Greenhouse Gas Fluxes from Compost Piles of Human Waste in Haiti
+Version: 0.0.0.9000
+Authors@R: c(
+    person("Rebecca", "Ryals", role = "aut",
+           comment = c(ORCID = "0000-0002-4394-9027")),
+    person("Gavin", "McNicol", role = "aut",
+           comment = c(ORCID = "0000-0002-6655-8045")),
+    person("Stephen", "Porder", role = "aut",
+           comment = c(ORCID = "0000-0002-5279-766X")),
+    person("Sasha", "Kramer", role = "aut",
+           comment = c(ORCID = "0000-0002-4048-7517")),
+    person("Lars", "Schöbitz", , "lars@lse.de", role = c("cre", "aut"),
+           comment = c(ORCID = "0000-0003-2196-5015"))
+  )
+Description: Fluxes of carbon dioxide, methane and nitrous oxide measured on compost piles of human waste at an ecological sanitation composting site in Cap-Haïtien, Haiti, in August 2016. The 40 measurements compare a pile on a cement floor with a pile on a soil floor, and the pile on the soil floor before and after its first turning, with the position of each measurement within the pile and the pile temperature at two depths.
+License: CC BY 4.0
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 8.0.0
+Depends: 
+    R (>= 3.5)
+LazyData: true
+X-schema.org-keywords: open data, washdata, sanitation, ecological sanitation, composting, greenhouse gas emissions, container-based sanitation, Haiti
+X-schema.org-spatialCoverage: Cap-Haïtien, Haiti
+X-schema.org-temporalCoverage: 2016-08-11/2016-08-18
+X-schema.org-isBasedOn: https://doi.org/10.1016/j.jclepro.2019.04.079
+Language: en-GB
+Config/Needs/website: rmarkdown, brand.yml
+Date: 2026-11-28
+URL: https://github.com/openwashdata/ghghaiti,
+    https://openwashdata.github.io/ghghaiti/
+BugReports: https://github.com/openwashdata/ghghaiti/issues
+Config/washr/funding: This project was funded by the [Open Research Data Program of the ETH Board](https://ethrat.ch/en/eth-domain/open-research-data/).
+Config/washr/analytics-domain: openwashdata.github.io
+Config/washr/doi-provider: zenodo
+Config/washr/zenodo-community: openwashdata
+Config/washr/brand-source: openwashdata/brand
+Config/washr/publisher: Published by [openwashdata](https://openwashdata.org), a project of [Global Health Engineering](https://ghe.ethz.ch/) at ETH Zurich.
+Config/washr/home: https://openwashdata.org
+Config/washr/catalog: https://openwashdata.org/pages/gallery/data/
+Config/washr/community: This package is part of [openwashdata](https://openwashdata.org). Browse the [data catalogue](https://openwashdata.org/pages/gallery/data/) or get the [newsletter](https://openwashdata.org/pages/newsletter/).
+Config/washr/parent-organizations: Global Health Engineering <https://ghe.ethz.ch/>; Institute of Design, Materials and Fabrication <https://ror.org/03zqk4w67>; ETH Zurich <https://ror.org/05a28rw58>
+Config/washr/version: 1.3.0
+Config/washr/brand: v1.1.0

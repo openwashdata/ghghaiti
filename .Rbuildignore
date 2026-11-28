@@ -1,0 +1,14 @@
+^ghghaiti\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^data-raw$
+^LICENSE\.md$
+^pkgdown$
+^README\.Rmd$
+^_pkgdown\.yml$
+^docs$
+^vignettes/articles$
+^_brand\.yml$
+^logos$
+^CITATION\.cff$
+^\.zenodo\.json$

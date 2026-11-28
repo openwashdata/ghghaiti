@@ -1,0 +1,177 @@
+---
+output: github_document
+always_allow_html: true
+editor_options: 
+  markdown: 
+    wrap: 72
+  chunk_output_type: console
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%",
+  message = FALSE,
+  warning = FALSE,
+  fig.retina = 2,
+  fig.align = 'center'
+)
+```
+
+# ghghaiti <a href="https://openwashdata.org"><img src="man/figures/logo.png" align="right" width="120" alt="openwashdata" /></a>
+
+<!-- badges: start -->
+
+[![License: CC BY
+4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+[![R-CMD-check](https://github.com/openwashdata/ghghaiti/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/openwashdata/ghghaiti/actions/workflows/R-CMD-check.yaml)
+
+<!-- badges: end -->
+
+The goal of ghghaiti is to provide greenhouse gas flux measurements from compost piles of human waste in Haiti as a documented dataset. Rebecca Ryals, Gavin McNicol, Stephen Porder and Sasha Kramer measured the fluxes with static flux chambers at an ecological sanitation composting site in Cap-Haïtien, Haiti, between 11 and 18 August 2016. The source data is published on Mendeley Data under the CC BY 4.0 license (<https://doi.org/10.17632/s6jgw63dg6.1>) and described in Ryals et al. (2019), <https://doi.org/10.1016/j.jclepro.2019.04.079>. This package renames the variables, writes out the coded stage of the pile and adds the floor lining of the bin; no value of the source is changed.
+
+## Installation
+
+You can install the development version of ghghaiti from
+[GitHub](https://github.com/) with:
+
+``` r
+# install.packages("devtools")
+devtools::install_github("openwashdata/ghghaiti")
+```
+
+```{r}
+## Run the following code in console if you don't have the packages
+## install.packages(c("dplyr", "knitr", "readr", "stringr", "gt", "kableExtra"))
+library(dplyr)
+library(knitr)
+library(readr)
+library(stringr)
+library(gt)
+library(kableExtra)
+```
+
+Alternatively, you can download the individual datasets as a CSV or XLSX
+file from the table below.
+
+1.  Click Download CSV. A window opens that displays the CSV in
+    your browser.
+2.  Right-click anywhere inside the window and select "Save Page As...".
+3.  Save the file in a folder of your choice.
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE}
+
+# A release links the files of its own tag, so a citation of that version
+# gets the same files later; a development version links the main branch.
+version <- read.dcf("DESCRIPTION", fields = "Version")[[1]]
+ref <- if (grepl("^[0-9]+\\.[0-9]+\\.[0-9]+$", version)) paste0("v", version) else "main"
+extdata_path <- paste0("https://github.com/openwashdata/ghghaiti/raw/", ref, "/inst/extdata/")
+
+read_csv("data-raw/dictionary.csv") |> 
+  distinct(file_name) |> 
+  dplyr::mutate(file_name = str_remove(file_name, ".rda")) |> 
+  dplyr::rename(dataset = file_name) |> 
+  mutate(
+    CSV = paste0("[Download CSV](", extdata_path, dataset, ".csv)"),
+    XLSX = paste0("[Download XLSX](", extdata_path, dataset, ".xlsx)")
+  ) |> 
+  knitr::kable()
+
+```
+
+## Data
+
+The package provides access to one dataset with fluxes of carbon dioxide, methane and nitrous oxide from compost piles of human waste.
+
+```{r}
+library(ghghaiti)
+```
+
+### ghghaiti
+
+The dataset `ghghaiti` contains data about 40 flux measurements on a compost pile in a bin with a cement floor and a compost pile in a bin with a soil floor, the second one before and after its first turning. It has
+`r nrow(ghghaiti)` observations and `r ncol(ghghaiti)`
+variables
+
+```{r}
+ghghaiti |> 
+  head(3) |> 
+  gt::gt() |>
+  gt::as_raw_html()
+```
+
+For an overview of the variable names, see the following table.
+
+```{r echo=FALSE, message=FALSE, warning=FALSE}
+readr::read_csv("data-raw/dictionary.csv") |>
+  dplyr::filter(file_name == "ghghaiti.rda") |>
+  dplyr::select(variable_name:description) |> 
+  knitr::kable() |> 
+  kableExtra::kable_styling("striped") |> 
+  kableExtra::scroll_box(height = "200px")
+```
+
+## Example
+
+The plot below shows the methane fluxes measured on the two static piles, one in a bin with a cement floor (lined) and one in a bin with a soil floor (unlined). It is a first look at the comparison the experiment was set up for.
+
+```{r}
+library(ghghaiti)
+# install.packages("ggplot2")
+library(ggplot2)
+
+ghghaiti |>
+  dplyr::filter(pile_type == "static") |>
+  ggplot(aes(x = lining, y = ch4_flux)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.1, alpha = 0.6) +
+  labs(x = "Floor of the compost bin",
+       y = "Methane flux (µmol per square metre per second)",
+       title = "Methane fluxes from static compost piles by floor lining")
+```
+
+## License
+
+Data are available as
+[CC-BY](https://github.com/openwashdata/ghghaiti/blob/main/LICENSE.md).
+
+## Citation
+
+Published by openwashdata, <https://openwashdata.org>.
+
+```{r, echo=FALSE, results='asis'}
+# How to cite in plain text, so the DOI and the version also reach readers
+# of README.md and the llms.txt that pkgdown builds from it.
+cff <- if (file.exists("CITATION.cff")) readLines("CITATION.cff", warn = FALSE) else character()
+cff_value <- function(key) {
+  line <- grep(paste0("^", key, ":"), cff, value = TRUE)
+  if (length(line)) gsub("^[^:]+:\\s*['\"]?|['\"]?\\s*$", "", line[[1]]) else ""
+}
+doi <- cff_value("doi")
+if (nzchar(doi)) {
+  cat("Cite version ", cff_value("version"), " of ghghaiti with the DOI ",
+      "[", doi, "](https://doi.org/", doi, "). ", sep = "")
+}
+cat("The full citation with BibTeX and the authors with their ORCID iDs are on the ",
+    "[authors page](https://openwashdata.github.io/ghghaiti/authors.html), and ",
+    "[CITATION.cff](https://github.com/openwashdata/ghghaiti/blob/main/CITATION.cff) holds the same in ",
+    "machine readable form.\n\n", sep = "")
+based_on <- read.dcf("DESCRIPTION", fields = "X-schema.org-isBasedOn")[[1]]
+if (!is.na(based_on)) {
+  sources <- sub("^(https?://(dx\\.)?doi\\.org/|doi:\\s*)", "",
+                 trimws(strsplit(based_on, ",")[[1]]), ignore.case = TRUE)
+  cat("The data were first published in ",
+      paste0("<https://doi.org/", sources, ">", collapse = ", "),
+      ". Please cite that source as well.\n\n", sep = "")
+}
+```
+
+Please cite this package using:
+
+```{r}
+citation("ghghaiti")
+```

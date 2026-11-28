@@ -1,0 +1,50 @@
+{
+  "title": "Greenhouse Gas Fluxes from Compost Piles of Human Waste in Haiti",
+  "description": "<p>Fluxes of carbon dioxide, methane and nitrous oxide measured on compost piles of human waste at an ecological sanitation composting site in Cap-Haïtien, Haiti, in August 2016. The 40 measurements compare a pile on a cement floor with a pile on a soil floor, and the pile on the soil floor before and after its first turning, with the position of each measurement within the pile and the pile temperature at two depths.<\/p><p>Explore the data on a curated website: <a href=\"https://openwashdata.github.io/ghghaiti/\">https://openwashdata.github.io/ghghaiti/<\/a><\/p>",
+  "upload_type": "dataset",
+  "creators": [
+    {
+      "name": "Ryals, Rebecca",
+      "orcid": "0000-0002-4394-9027"
+    },
+    {
+      "name": "McNicol, Gavin",
+      "orcid": "0000-0002-6655-8045"
+    },
+    {
+      "name": "Porder, Stephen",
+      "orcid": "0000-0002-5279-766X"
+    },
+    {
+      "name": "Kramer, Sasha",
+      "orcid": "0000-0002-4048-7517"
+    },
+    {
+      "name": "Schöbitz, Lars",
+      "orcid": "0000-0003-2196-5015"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["open data", "washdata", "sanitation", "ecological sanitation", "composting", "greenhouse gas emissions", "container-based sanitation", "Haiti"],
+  "version": "0.0.0.9000",
+  "communities": [
+    {
+      "identifier": "openwashdata"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/openwashdata/ghghaiti",
+      "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://openwashdata.github.io/ghghaiti/",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "10.1016/j.jclepro.2019.04.079",
+      "relation": "isDerivedFrom"
+    }
+  ]
+}
